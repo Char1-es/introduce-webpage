@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HyungChul의 포트폴리오 - HTML, CSS, JavaScript로 만든 반응형 웹사이트">
+  <title>HyungChul | Portfolio</title>
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- 웹 폰트 (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <!-- 아이콘 (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript: defer로 HTML 파싱이 끝난 뒤 순서대로 실행 -->
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/typing.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <!-- ===== Header & Navigation ===== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a href="#hero" class="nav__logo">HyungChul<span class="nav__logo-dot">.</span></a>
+
+      <div class="nav__actions">
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">안녕하세요 👋</p>
+        <h1 class="hero__title">
+          저는 <span class="hero__typing" id="typing-text">프론트엔드 개발자</span><span class="hero__cursor" aria-hidden="true">|</span><br>
+          <strong>HyungChul</strong>입니다.
+        </h1>
+        <p class="hero__desc">
+          사용자의 이벤트가 화면의 변화로 이어지는 과정을 좋아합니다.<br>
+          기초부터 단단하게, 웹의 동작 원리를 이해하며 성장하고 있습니다.
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn--outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section about" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">About Me</h2>
+        <div class="about__content">
+          <figure class="about__image reveal">
+            <img src="images/profile.svg" alt="노트북 앞에서 코딩하는 HyungChul의 프로필 일러스트" width="280" height="280">
+          </figure>
+          <div class="about__text reveal">
+            <p>
+              안녕하세요! 웹 개발을 공부하고 있는 <strong>HyungChul</strong>입니다.
+              Python으로 프로그래밍을 시작했고, 지금은 HTML·CSS·JavaScript로
+              브라우저에서 동작하는 웹의 기본기를 다지고 있습니다.
+            </p>
+            <p>
+              프레임워크를 쓰기 전에 <strong>"이벤트 → 상태 변경 → 화면 업데이트"</strong>의 흐름을
+              직접 구현해 보는 것을 목표로 이 포트폴리오를 외부 라이브러리 없이 만들었습니다.
+            </p>
+            <ul class="about__facts">
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 대한민국</li>
+              <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Codyssey 학습 중</li>
+              <li><i class="fa-solid fa-heart" aria-hidden="true"></i> 웹 · 자동화 · 문제 해결</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal">Skills</h2>
+        <ul class="skills__list">
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-html5 skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">HTML5</h3>
+            <p class="skill-card__desc">시맨틱 마크업, 접근성</p>
+          </li>
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-css3-alt skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">CSS3</h3>
+            <p class="skill-card__desc">Flexbox, Grid, 반응형</p>
+          </li>
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-js skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">JavaScript</h3>
+            <p class="skill-card__desc">DOM, 이벤트, 비동기</p>
+          </li>
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-python skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">Python</h3>
+            <p class="skill-card__desc">스크립트, 자동화</p>
+          </li>
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-git-alt skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">Git</h3>
+            <p class="skill-card__desc">버전 관리, 브랜치</p>
+          </li>
+          <li class="skill-card reveal">
+            <i class="fa-brands fa-github skill-card__icon" aria-hidden="true"></i>
+            <h3 class="skill-card__name">GitHub</h3>
+            <p class="skill-card__desc">협업, Pages 배포</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Projects (GitHub API) ===== -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">Projects</h2>
+        <p class="section__subtitle reveal">GitHub API로 불러온 저장소 목록입니다.</p>
+
+        <!-- 언어별 필터 버튼: JS가 저장소 언어 목록으로 동적 생성 -->
+        <div class="filter" id="project-filter" role="group" aria-label="언어별 프로젝트 필터"></div>
+
+        <!-- 로딩 / 에러 / 빈 상태 메시지 영역 -->
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+
+        <!-- 성공 상태: 카드 리스트 -->
+        <div class="projects__grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section__title reveal">Contact</h2>
+        <p class="section__subtitle reveal">궁금한 점이 있다면 편하게 메시지를 남겨주세요.</p>
+
+        <form class="contact__form reveal" id="contact-form" novalidate>
+          <div class="form__group">
+            <label for="name" class="form__label">이름</label>
+            <input type="text" id="name" name="name" class="form__input" placeholder="홍길동" autocomplete="name" aria-describedby="name-error">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="email" class="form__label">이메일</label>
+            <input type="email" id="email" name="email" class="form__input" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="message" class="form__label">메시지</label>
+            <textarea id="message" name="message" class="form__input form__textarea" rows="5" placeholder="메시지를 입력하세요 (10자 이상)" aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary form__submit">메시지 보내기</button>
+          <p class="form__success" id="form-success" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com/Char1-es" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 (새 창)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/Char1-es/introduce-webpage" target="_blank" rel="noopener noreferrer" aria-label="이 사이트의 소스 코드 저장소 (새 창)">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" aria-label="문의 폼으로 이동">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+      <p class="footer__copy">&copy; <span id="year">2026</span> HyungChul. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
