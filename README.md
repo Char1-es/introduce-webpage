@@ -349,9 +349,37 @@ CSS의 기본 규칙(미디어 쿼리 밖)이 곧 **모바일 레이아웃**입�
 ![다크 모드 전체 페이지](images/screenshots/dark-full.png)
 </details>
 
-### Projects (GitHub API 연동) / 폼 유효성 검사
-![Projects 섹션](images/screenshots/projects.png)
-![폼 유효성 검사](images/screenshots/form-validation.png)
+### GitHub API 상태별 화면
+
+같은 Projects 섹션이 `state.status`에 따라 네 가지 화면으로 바뀝니다.
+
+| 로딩 (`loading`) | 성공 (`success`) |
+| --- | --- |
+| ![로딩 상태: 스피너와 로딩 중 문구](images/screenshots/state-loading.png) | ![성공 상태: 저장소 카드 목록과 언어 필터](images/screenshots/state-success.png) |
+| **빈 상태** | **에러 (`error`): 403 레이트 리밋** |
+| ![빈 상태: 표시할 프로젝트가 없습니다](images/screenshots/state-empty.png) | ![에러 상태: 요청 한도 초과 메시지와 다시 시도 버튼](images/screenshots/state-error-403.png) |
+
+<details>
+<summary>에러 (<code>error</code>): 네트워크 오류</summary>
+
+![에러 상태: 네트워크 연결 확인 메시지와 다시 시도 버튼](images/screenshots/state-error-network.png)
+</details>
+
+> 배포 사이트에서 Chrome DevTools Protocol로 GitHub API 요청을 가로채 찍었습니다. 로딩은 응답을 보내지 않고 붙잡아 두었고, 빈 상태는 `[]`, 403은 상태 코드 403, 네트워크 오류는 요청 실패로 응답했습니다. 직접 재현하는 방법은 아래 [상태별 화면 직접 확인하기](#상태별-화면-직접-확인하기)에 있습니다.
+
+### 폼 유효성 검사
+![폼 유효성 검사: 필드 아래 에러 메시지](images/screenshots/form-validation.png)
+
+## 상태별 화면 직접 확인하기
+
+배포 사이트를 Chrome으로 열고 **F12 → Network** 탭에서 확인합니다. 코드는 고치지 않아도 됩니다.
+
+| 상태 | 확인 방법 |
+| --- | --- |
+| 성공 | 새로고침 → `repos?sort=updated…` 요청이 200인지 확인 → **Response** 탭의 JSON과 화면 카드 비교 |
+| 로딩 | 상단 **No throttling**을 **Slow 4G**(또는 Slow 3G)로 바꾸고 새로고침 → 스피너가 몇 초간 보임 |
+| 에러 | `repos?…` 요청 우클릭 → **Block request domain** → 새로고침 → 에러 화면. 차단을 해제하고 **다시 시도**를 누르면 카드가 다시 나타남 |
+| 빈 상태 | `repos?…` 요청 우클릭 → **Override content** → 내용을 `[]`로 바꿔 저장 → 새로고침. 확인 후 **Sources → Overrides**에서 해제 |
 
 ## 로컬 실행
 
